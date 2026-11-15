@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://detpue2glx86v"]
+
+[ext_resource type="Script" uid="uid://cfngg6u33uuar" path="res://scene/levels/nivel_1.gd" id="1_uai1b"]
+[ext_resource type="PackedScene" uid="uid://c6wbd8ocpypus" path="res://scene/player/Enemy.tscn" id="2_5uro2"]
+[ext_resource type="PackedScene" uid="uid://dhyd18hnt57sg" path="res://scene/player/Player.tscn" id="3_5cx0b"]
+[ext_resource type="Script" uid="uid://b2tssdnl530c7" path="res://scene/levels/life_bar.gd" id="4_0jtu3"]
+[ext_resource type="Texture2D" uid="uid://cgu21juspo1gf" path="res://assets/sprites/bosque_inicial (1).png" id="5_gwgf2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hh15x"]
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_adaqd"]
+bg_color = Color(1, 0.8509804, 0.23921569, 1)
+
+[node name="Nivel1" type="Node2D" unique_id=523420257]
+script = ExtResource("1_uai1b")
+enemy_scene = ExtResource("2_5uro2")
+
+[node name="Fondo" type="CanvasLayer" parent="." unique_id=279004627]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="Fondo" unique_id=1932552311]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Player" parent="." unique_id=751131406 instance=ExtResource("3_5cx0b")]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=481936171]
+
+[node name="Label" type="Label" parent="UI" unique_id=590800367]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 60.0
+offset_bottom = 94.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 24
+text = "Hola"
+horizontal_alignment = 1
+
+[node name="LifeBar" type="ProgressBar" parent="UI" unique_id=406758854]
+custom_minimum_size = Vector2(300, 24)
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 320.0
+offset_bottom = 47.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_hh15x")
+theme_override_styles/fill = SubResource("StyleBoxFlat_adaqd")
+show_percentage = false
+script = ExtResource("4_0jtu3")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1551834692]
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+
+[node name="Suelo" type="Sprite2D" parent="." unique_id=56813154]
+z_index = -1
+texture_filter = 1
+scale = Vector2(6.24, 3.54)
+texture = ExtResource("5_gwgf2")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1217247340]
+color = Color(0.050980393, 0.050980393, 0.101960786, 1)

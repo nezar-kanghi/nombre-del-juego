@@ -1,7 +1,7 @@
 extends Node2D
 
 @export var enemy_scene: PackedScene
-@export var next_scene := "res://scene/levels/prueba.tscn"
+@export var next_scene := "res://scene/levels/nivel_1.tscn"
 @export var enemies_needed := 3
 @export var spot_energy := 0.5
 @export var spot_scale := 1.0
@@ -14,6 +14,8 @@ extends Node2D
 var killed := 0
 
 func _ready() -> void:
+	player.player_died.connect(_on_player_died)
+
 	label.text = "Muévete con W, A, S, D"
 	await player.moved
 	await get_tree().create_timer(1.5).timeout
@@ -22,23 +24,37 @@ func _ready() -> void:
 	await player.shot
 	await get_tree().create_timer(1.5).timeout
 
+	label.text = "Esta barra es tu 'vida' o luz, si un enemigo te toca, baja y si llega a 0 mueres."
+	await get_tree().create_timer(3.5).timeout
+
 	label.text = "La sala está a oscuras. Cada enemigo que derrotes la iluminará y aumentará tu brillo"
 	await get_tree().create_timer(3.5).timeout
 
-	label.text = "¡Un enemigo se acerca! Derrótalo con tus misiles"
-	await fight_enemy()
+	# Enemigo 1: solo perseguir
+	label.text = "¡Un enemigo se acerca! Derrótalo con tus misiles (aguanta 5)"
+	var enemy1 = spawn_enemy(false)
+	await enemy1.died
+	await get_tree().create_timer(1.5).timeout
 
-	label.text = "Pulsa X para usar la ULTI (no podrás moverte mientras dura)"
-	var enemy2 = spawn_enemy()
-	await player.ulti_used
-	await get_tree().create_timer(2.0).timeout
+	# Enemigo 2: embiste, hay que usar el dash
+	label.text = "Los enemigos se paran y se ponen ROJOS antes de embestir. ¡Pulsa ESPACIO para esquivar con el dash!"
+	var enemy2 = spawn_enemy(true)
+	await player.dashed
+	await get_tree().create_timer(1.5).timeout
 	if is_instance_valid(enemy2):
-		label.text = "Termina con el enemigo"
+		label.text = "¡Bien! Con el dash no recibes daño. Ahora derrótalo"
 		await enemy2.died
 	await get_tree().create_timer(1.5).timeout
 
-	label.text = "¡Último! Derrótalo para iluminar toda la sala"
-	await fight_enemy()
+	# Enemigo 3: la ulti
+	label.text = "Pulsa X para usar la ULTI (no podrás moverte mientras dura)"
+	var enemy3 = spawn_enemy(false)
+	await player.ulti_used
+	await get_tree().create_timer(2.0).timeout
+	if is_instance_valid(enemy3):
+		label.text = "¡Último! Derrótalo para iluminar toda la sala"
+		await enemy3.died
+	await get_tree().create_timer(1.5).timeout
 
 	label.text = "¡Sala iluminada! Entrando al bosque..."
 	var t := create_tween().set_parallel(true)
@@ -50,13 +66,12 @@ func _ready() -> void:
 	await get_tree().create_timer(1.5).timeout
 	get_tree().change_scene_to_file(next_scene)
 
-func fight_enemy() -> void:
-	var enemy = spawn_enemy()
-	await enemy.died
-	await get_tree().create_timer(1.5).timeout
-
-func spawn_enemy():
+func spawn_enemy(lunges: bool):
 	var enemy = enemy_scene.instantiate()
+	if lunges:
+		enemy.lunge_interval = 2.5
+	else:
+		enemy.lunge_interval = 999.0
 	add_child(enemy)
 	enemy.global_position = spawn.global_position
 	enemy.target = player
@@ -78,3 +93,8 @@ func light_up(pos: Vector2) -> void:
 	add_child(l)
 	l.global_position = pos
 	create_tween().tween_property(l, "texture_scale", spot_scale, 0.8)
+
+func _on_player_died() -> void:
+	label.text = "Tu luz se ha apagado... Reiniciando"
+	await get_tree().create_timer(2.5).timeout
+	get_tree().reload_current_scene()
