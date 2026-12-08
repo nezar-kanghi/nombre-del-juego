@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dhyd18hnt57sg" path="res://scene/player/Player.tscn" id="3_5cx0b"]
 [ext_resource type="Script" uid="uid://b2tssdnl530c7" path="res://scene/levels/life_bar.gd" id="4_0jtu3"]
 [ext_resource type="Texture2D" uid="uid://cgu21juspo1gf" path="res://assets/sprites/bosque_inicial (1).png" id="5_gwgf2"]
+[ext_resource type="PackedScene" uid="uid://bdpx41mf7ghcu" path="res://scene/CuboLuz.tscn" id="6_5uro2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hh15x"]
 bg_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
@@ -66,3 +67,12 @@ texture = ExtResource("5_gwgf2")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1217247340]
 color = Color(0.050980393, 0.050980393, 0.101960786, 1)
+
+[node name="CuboLuz" parent="." unique_id=999721727 instance=ExtResource("6_5uro2")]
+position = Vector2(300, 0)
+
+[node name="CuboLuz2" parent="." unique_id=1311595902 instance=ExtResource("6_5uro2")]
+position = Vector2(-700, -300)
+
+[node name="CuboLuz3" parent="." unique_id=1210932934 instance=ExtResource("6_5uro2")]
+position = Vector2(300, -450)

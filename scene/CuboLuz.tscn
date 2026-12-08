@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bdpx41mf7ghcu"]
+
+[ext_resource type="Script" uid="uid://cacq453aied8w" path="res://scene/cubo_luz.gd" id="1_iijio"]
+[ext_resource type="Texture2D" uid="uid://8q4j8do3uy7u" path="res://assets/sprites/cuboLuz.png" id="2_uf16j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8w0r3"]
+size = Vector2(17, 19)
+
+[node name="CuboLuz" type="Area2D" unique_id=999721727]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_iijio")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1113049237]
+texture_filter = 1
+texture = ExtResource("2_uf16j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1651998318]
+position = Vector2(1.5, 0.5)
+shape = SubResource("RectangleShape2D_8w0r3")
+
+[node name="Light" type="PointLight2D" parent="." unique_id=346857321]
+energy = 0.8
